@@ -1,0 +1,19 @@
+name: Claude OIA Audit Weekly
+
+on:
+  schedule:
+    - cron: '0 0 * * 0'
+
+jobs:
+  weekly-audit:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.10'
+    - name: Run Full Genome Report
+      run: python .claude/scripts/claude_genome.py
+    - name: Check Drift
+      run: python .claude/scripts/claude_drift.py
